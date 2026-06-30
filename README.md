@@ -26,10 +26,10 @@ pip install -r requirements.txt
 
 ## Command Line Usage
 
-Run the main runner script `dataset_builder.py` with custom parameters:
+Run the main runner script from the `src/` directory:
 
 ```bash
-python3 dataset_builder.py [options]
+python3 src/dataset_builder.py [options]
 ```
 
 ### Options
@@ -52,9 +52,9 @@ python3 dataset_builder.py [options]
 
 The project consists of three core Python modules:
 
-1. **[nasdaq_client.py](file:///workspaces/stocks/nasdaq_client.py)**: Contains the `NasdaqClient` class, which handles HTTP requests, session management, request retries, custom headers (to bypass simple bot checks), and the politeness delay.
-2. **[data_parser.py](file:///workspaces/stocks/data_parser.py)**: Contains the `NasdaqDataParser` class, which sanitizes text data (removes `$`, commas), normalizes date strings, and converts the parsed arrays into structured pandas DataFrames.
-3. **[dataset_builder.py](file:///workspaces/stocks/dataset_builder.py)**: The command-line interface entry point. It manages arguments, calculates defaults, orchestrates downloads, and exports data to files or a SQLite database.
+1. **[src/nasdaq_client.py](file:///workspaces/stocks/src/nasdaq_client.py)**: Contains the `NasdaqClient` class, which handles HTTP requests, session management, request retries, custom headers (to bypass simple bot checks), and the politeness delay.
+2. **[src/data_parser.py](file:///workspaces/stocks/src/data_parser.py)**: Contains the `NasdaqDataParser` class, which sanitizes text data (removes `$`, commas), normalizes date strings, and converts the parsed arrays into structured pandas DataFrames.
+3. **[src/dataset_builder.py](file:///workspaces/stocks/src/dataset_builder.py)**: The command-line interface entry point. It manages arguments, calculates defaults, orchestrates downloads, and exports data to files or a SQLite database.
 
 ---
 
@@ -62,7 +62,7 @@ The project consists of three core Python modules:
 
 ### 1. Download specific tickers as individual CSVs (default)
 ```bash
-python3 dataset_builder.py --tickers AAPL,NVDA,MSFT --start-date 2023-01-01
+python3 src/dataset_builder.py --tickers AAPL,NVDA,MSFT --start-date 2023-01-01
 ```
 
 ### 2. Download tickers from a text file, combine into a single Parquet file
@@ -75,11 +75,11 @@ TSLA
 ```
 Run the command:
 ```bash
-python3 dataset_builder.py --tickers-file symbols.txt --format parquet --combine
+python3 src/dataset_builder.py --tickers-file symbols.txt --format parquet --combine
 ```
 
 ### 3. Maintain a local SQLite database of stock data
 ```bash
-python3 dataset_builder.py --tickers AAPL,MSFT,GOOGL --format sqlite --db-name stocks_archive.db
+python3 src/dataset_builder.py --tickers AAPL,MSFT,GOOGL --format sqlite --db-name stocks_archive.db
 ```
 Running this multiple times will update existing rows and add new rows without creating duplicate entries.
