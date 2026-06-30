@@ -1,0 +1,70 @@
+---
+title: "Big Tech Stock Analysis Dashboard"
+author: "Antigravity Assistant"
+date: "2026-06-30"
+---
+
+## Welcome
+
+Welcome to the **Big Tech Stock Analysis Portfolio** website. This platform provides historical market analysis, technical indicators, and interactive visualizations for major technology stocks: **Apple (AAPL)**, **Microsoft (MSFT)**, **Meta (META)**, and **Amazon (AMZN)**.
+
+The data displayed across this site spans **10 years** of daily trading logs collected directly from Nasdaq's public historical database.
+
+---
+
+## Scraper Pipeline Architecture
+
+The website's backing database is populated via a custom, robust Python ETL pipeline located in this repository:
+1. **[nasdaq_client.py](file:///workspaces/stocks/nasdaq_client.py):** Queries endpoints with web-browser simulation headers, handling network-level retries and rate limits.
+2. **[data_parser.py](file:///workspaces/stocks/data_parser.py):** Sanitizes currencies/integers and converts raw text arrays into structured pandas DataFrames.
+3. **[dataset_builder.py](file:///workspaces/stocks/dataset_builder.py):** A CLI utility supporting batch runs and multiple export formats (CSV, Parquet, and SQLite).
+
+---
+
+## Dataset Summary
+
+Below is a live-computed summary of the datasets currently stored in the workspace directory:
+
+```{python}
+#| label: data-summary
+#| echo: false
+#| warning: false
+import os
+import glob
+import pandas as pd
+from IPython.display import display, Markdown
+
+csv_files = glob.glob("data/*.csv")
+summary_rows = []
+
+for file_path in csv_files:
+    symbol = os.path.basename(file_path).replace(".csv", "").upper()
+    df = pd.read_csv(file_path)
+    
+    # Extract details
+    start_date = df["date"].min()
+    end_date = df["date"].max()
+    total_days = len(df)
+    latest_close = df["close"].iloc[-1]
+    
+    summary_rows.append({
+        "Ticker": symbol,
+        "Start Date": start_date,
+        "End Date": end_date,
+        "Trading Days": f"{total_days:,}",
+        "Latest Close Price": f"${latest_close:.2f}"
+    })
+
+# Convert to pandas DataFrame and sort by Ticker
+summary_df = pd.DataFrame(summary_rows).sort_values("Ticker")
+
+# Output as Markdown Table
+Markdown(summary_df.to_markdown(index=False))
+```
+
+---
+
+## Navigation
+
+* To explore the interactive charts, visit the **[Interactive Dashboard](analysis.qmd)**.
+* To review the technical project plan, visit the **[Project Plan](plan.md)**.

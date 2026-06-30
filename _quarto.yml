@@ -1,0 +1,21 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "Big Tech Stock Analysis Portfolio"
+  navbar:
+    background: dark
+    left:
+      - href: index.qmd
+        text: Home
+      - href: analysis.qmd
+        text: Interactive Dashboard
+      - href: plan.md
+        text: Project Plan
+
+format:
+  html:
+    theme: cosmo
+    code-fold: true
+    toc: true

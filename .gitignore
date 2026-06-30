@@ -1,0 +1,31 @@
+# Python bytecode cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env/
+
+# Logs
+*.log
+archive/
+
+# Scraped stock datasets (reproducible via dataset_builder.py)
+data/
+
+# SQLite databases
+*.db
+
+# Rendered Quarto reports, websites, and build caches (reproducible via quarto render)
+analysis.html
+analysis_files/
+.quarto/
+analysis.quarto_ipynb*
+_site/
+
+/.quarto/
+**/*.quarto_ipynb
