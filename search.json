@@ -1,0 +1,86 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Big Tech Stock Analysis Dashboard",
+    "section": "",
+    "text": "Welcome to the Big Tech Stock Analysis Portfolio website. This platform provides historical market analysis, technical indicators, and interactive visualizations for major technology stocks: Apple (AAPL), Microsoft (MSFT), Meta (META), and Amazon (AMZN).\nThe data displayed across this site spans 10 years of daily trading logs collected directly from Nasdaq’s public historical database."
+  },
+  {
+    "objectID": "index.html#welcome",
+    "href": "index.html#welcome",
+    "title": "Big Tech Stock Analysis Dashboard",
+    "section": "",
+    "text": "Welcome to the Big Tech Stock Analysis Portfolio website. This platform provides historical market analysis, technical indicators, and interactive visualizations for major technology stocks: Apple (AAPL), Microsoft (MSFT), Meta (META), and Amazon (AMZN).\nThe data displayed across this site spans 10 years of daily trading logs collected directly from Nasdaq’s public historical database."
+  },
+  {
+    "objectID": "index.html#scraper-pipeline-architecture",
+    "href": "index.html#scraper-pipeline-architecture",
+    "title": "Big Tech Stock Analysis Dashboard",
+    "section": "Scraper Pipeline Architecture",
+    "text": "Scraper Pipeline Architecture\nThe website’s backing database is populated via a custom, robust Python ETL pipeline located in this repository: 1. nasdaq_client.py: Queries endpoints with web-browser simulation headers, handling network-level retries and rate limits. 2. data_parser.py: Sanitizes currencies/integers and converts raw text arrays into structured pandas DataFrames. 3. dataset_builder.py: A CLI utility supporting batch runs and multiple export formats (CSV, Parquet, and SQLite)."
+  },
+  {
+    "objectID": "index.html#dataset-summary",
+    "href": "index.html#dataset-summary",
+    "title": "Big Tech Stock Analysis Dashboard",
+    "section": "Dataset Summary",
+    "text": "Dataset Summary\nBelow is a live-computed summary of the datasets currently stored in the workspace directory:\n\n\n\n\n\n\n\n\n\n\n\n\nTicker\nStart Date\nEnd Date\nTrading Days\nLatest Close Price\n\n\n\n\nAAPL\n2016-06-30\n2026-06-26\n2,511\n$283.78\n\n\nAMZN\n2016-06-30\n2026-06-26\n2,511\n$232.69\n\n\nMETA\n2016-06-30\n2026-06-26\n2,511\n$550.25\n\n\nMSFT\n2016-06-30\n2026-06-26\n2,511\n$372.97"
+  },
+  {
+    "objectID": "index.html#navigation",
+    "href": "index.html#navigation",
+    "title": "Big Tech Stock Analysis Dashboard",
+    "section": "Navigation",
+    "text": "Navigation\n\nTo explore the interactive charts, visit the Interactive Dashboard.\nTo review the technical project plan, visit the Project Plan."
+  },
+  {
+    "objectID": "analysis.html",
+    "href": "analysis.html",
+    "title": "Big Tech Historical Stock Price Analysis",
+    "section": "",
+    "text": "The dataset contains daily stock price details for Apple (AAPL), Microsoft (MSFT), Meta (META), and Amazon (AMZN). We compute the 50-day Simple Moving Average (SMA) and 200-day Simple Moving Average (SMA) for each stock to track short-term momentum and long-term trend lines.\n\n\nCode\nimport pandas as pd\n\n# List of tickers to analyze\ntickers = [\"AAPL\", \"MSFT\", \"META\", \"AMZN\"]\ndfs = {}\n\n# Load and process each ticker's dataset\nfor ticker in tickers:\n    file_path = f\"data/{ticker.lower()}.csv\"\n    df = pd.read_csv(file_path)\n    df[\"date\"] = pd.to_datetime(df[\"date\"])\n    \n    # Calculate 50-day and 200-day Simple Moving Averages (SMA)\n    df[\"SMA50\"] = df[\"close\"].rolling(window=50).mean()\n    df[\"SMA200\"] = df[\"close\"].rolling(window=200).mean()\n    \n    dfs[ticker] = df"
+  },
+  {
+    "objectID": "analysis.html#technical-indicators",
+    "href": "analysis.html#technical-indicators",
+    "title": "Big Tech Historical Stock Price Analysis",
+    "section": "",
+    "text": "The dataset contains daily stock price details for Apple (AAPL), Microsoft (MSFT), Meta (META), and Amazon (AMZN). We compute the 50-day Simple Moving Average (SMA) and 200-day Simple Moving Average (SMA) for each stock to track short-term momentum and long-term trend lines.\n\n\nCode\nimport pandas as pd\n\n# List of tickers to analyze\ntickers = [\"AAPL\", \"MSFT\", \"META\", \"AMZN\"]\ndfs = {}\n\n# Load and process each ticker's dataset\nfor ticker in tickers:\n    file_path = f\"data/{ticker.lower()}.csv\"\n    df = pd.read_csv(file_path)\n    df[\"date\"] = pd.to_datetime(df[\"date\"])\n    \n    # Calculate 50-day and 200-day Simple Moving Averages (SMA)\n    df[\"SMA50\"] = df[\"close\"].rolling(window=50).mean()\n    df[\"SMA200\"] = df[\"close\"].rolling(window=200).mean()\n    \n    dfs[ticker] = df"
+  },
+  {
+    "objectID": "analysis.html#interactive-stock-visualization",
+    "href": "analysis.html#interactive-stock-visualization",
+    "title": "Big Tech Historical Stock Price Analysis",
+    "section": "Interactive Stock Visualization",
+    "text": "Interactive Stock Visualization\nUse the dropdown menu at the top-left of the chart to switch between Apple (AAPL), Microsoft (MSFT), Meta (META), and Amazon (AMZN).\nThe chart displays the closing stock price overlaid with the computed 50-day and 200-day SMAs, followed by daily trading volume.\n\n\nCode\nimport plotly.graph_objects as go\nfrom plotly.subplots import make_subplots\n\n# Create a figure with shared x-axis (price on top, volume on bottom)\nfig = make_subplots(\n    rows=2, cols=1, \n    shared_xaxes=True, \n    vertical_spacing=0.1,\n    subplot_titles=(\"Historical Close Price & Moving Averages (USD)\", \"Daily Trading Volume\"),\n    row_heights=[0.7, 0.3]\n)\n\n# Colors for each stock's Close Price trace\nprice_colors = {\n    \"AAPL\": \"#1f77b4\",  # Blue\n    \"MSFT\": \"#d62728\",  # Red\n    \"META\": \"#9467bd\",  # Purple\n    \"AMZN\": \"#2ca02c\"   # Green\n}\n\n# Add all traces (4 per ticker: Close, SMA50, SMA200, Volume)\nfor i, ticker in enumerate(tickers):\n    df = dfs[ticker]\n    # AAPL is the first ticker and will be visible by default\n    visible = (i == 0)\n    \n    # 1. Close Price (Row 1)\n    fig.add_trace(\n        go.Scatter(\n            x=df[\"date\"], \n            y=df[\"close\"], \n            name=f\"{ticker} Close\", \n            line=dict(color=price_colors[ticker], width=2),\n            visible=visible\n        ),\n        row=1, col=1\n    )\n    \n    # 2. 50-Day SMA (Row 1)\n    fig.add_trace(\n        go.Scatter(\n            x=df[\"date\"], \n            y=df[\"SMA50\"], \n            name=f\"{ticker} 50-day SMA\", \n            line=dict(color=\"#ff7f0e\", width=1.5, dash=\"dash\"),\n            visible=visible\n        ),\n        row=1, col=1\n    )\n    \n    # 3. 200-Day SMA (Row 1)\n    fig.add_trace(\n        go.Scatter(\n            x=df[\"date\"], \n            y=df[\"SMA200\"], \n            name=f\"{ticker} 200-day SMA\", \n            line=dict(color=\"#bcbd22\", width=1.5, dash=\"dot\"),\n            visible=visible\n        ),\n        row=1, col=1\n    )\n    \n    # 4. Volume (Row 2)\n    fig.add_trace(\n        go.Bar(\n            x=df[\"date\"], \n            y=df[\"volume\"], \n            name=f\"{ticker} Volume\", \n            marker=dict(color=\"#7f7f7f\", opacity=0.6),\n            visible=visible\n        ),\n        row=2, col=1\n    )\n\n# Build the dropdown update buttons\nbuttons = []\ntotal_tickers = len(tickers)\ntraces_per_ticker = 4\n\nfor i, ticker in enumerate(tickers):\n    # Visibility list: True for the 4 traces of this ticker, False for all others\n    visibility = [False] * (total_tickers * traces_per_ticker)\n    visibility[i * traces_per_ticker : (i + 1) * traces_per_ticker] = [True, True, True, True]\n    \n    buttons.append(dict(\n        label=ticker,\n        method=\"update\",\n        args=[\n            {\"visible\": visibility},\n            {\"title.text\": f\"{ticker} Stock Price & Volume Analysis\"}\n        ]\n    ))\n\n# Update overall layout styling\nfig.update_layout(\n    title_text=\"AAPL Stock Price & Volume Analysis\", # Initial title (first ticker)\n    title_x=0.5,\n    height=650,\n    showlegend=True,\n    template=\"plotly_white\",\n    hovermode=\"x unified\",\n    legend=dict(\n        orientation=\"h\",\n        yanchor=\"bottom\",\n        y=1.02,\n        xanchor=\"right\",\n        x=1\n    ),\n    updatemenus=[\n        dict(\n            active=0,\n            buttons=buttons,\n            x=0.0,\n            xanchor=\"left\",\n            y=1.18,\n            yanchor=\"top\",\n            pad={\"r\": 10, \"t\": 10}\n        )\n    ]\n)\n\n# Set Axis Labels\nfig.update_yaxes(title_text=\"Stock Price ($)\", row=1, col=1)\nfig.update_yaxes(title_text=\"Volume (Shares)\", row=2, col=1)\nfig.update_xaxes(title_text=\"Date\", row=2, col=1)\n\nfig.show()"
+  },
+  {
+    "objectID": "plan.html",
+    "href": "plan.html",
+    "title": "Plan of Action: Nasdaq Stock Price Dataset Builder",
+    "section": "",
+    "text": "This plan outlines the design and steps used to build a historical stock price dataset in Python, gathered from Nasdaq’s Historical Quotes.\n\n\n\nWhen a user visits the Nasdaq Historical Quotes page, the webpage dynamically loads historical data by making a background HTTP GET request to Nasdaq’s internal API: * Endpoint: https://api.nasdaq.com/api/quote/{symbol}/historical * Query Parameters: * assetclass: stocks * fromdate: Start date (format: YYYY-MM-DD) * todate: End date (format: YYYY-MM-DD) * limit: Number of rows to return (e.g., 99999 to get all available history) * Response Format: JSON containing a list of records with keys: date, close, volume, open, high, low.\n\n\n\n\nWe use the requests library to query api.nasdaq.com directly. * How it works: Mimic a modern browser request using custom headers (e.g., User-Agent, Accept, Referer, Origin). * Pros: * Fast and lightweight. * Directly returns structured JSON. * No external browser automation dependencies. * Cons: * Nasdaq uses anti-bot protection. If they block or rate-limit our IP, requests will fail with 403 Forbidden or 429 Too Many Requests. This is mitigated via connection retries and a politeness delay.\n\n\n\n\n\n\nWe verified via test scripts that Nasdaq’s internal API permits direct requests with standard browser headers, and verified that the API has a maximum history depth of 10 years.\n\n\n\nWe built a modular pipeline in /workspaces/stocks comprising: 1. nasdaq_client.py: A clean API client/scraper class that fetches raw JSON for a given ticker and date range, incorporating retries, timeouts, and delays. 2. data_parser.py: Standardizes the scraped data (cleans currency symbols and commas, parses dates, casts numbers to floats/integers, and sorts chronologically). 3. dataset_builder.py: A CLI script that processes single or multiple tickers, implements rate-limiting, and writes outputs to disk.\n\n\n\nThe utility supports four storage options: * CSV Files: Individual files per ticker (or merged into one using --combine). * JSON Files: Raw records saved as JSON. * Parquet Files: Columnar files optimized for analytical databases or pandas dataframes. * SQLite Database: A single relational database file using compound primary keys (symbol, date) to allow incremental upserts without creating duplicates."
+  },
+  {
+    "objectID": "plan.html#analysis-of-nasdaqs-data-retrieval",
+    "href": "plan.html#analysis-of-nasdaqs-data-retrieval",
+    "title": "Plan of Action: Nasdaq Stock Price Dataset Builder",
+    "section": "",
+    "text": "When a user visits the Nasdaq Historical Quotes page, the webpage dynamically loads historical data by making a background HTTP GET request to Nasdaq’s internal API: * Endpoint: https://api.nasdaq.com/api/quote/{symbol}/historical * Query Parameters: * assetclass: stocks * fromdate: Start date (format: YYYY-MM-DD) * todate: End date (format: YYYY-MM-DD) * limit: Number of rows to return (e.g., 99999 to get all available history) * Response Format: JSON containing a list of records with keys: date, close, volume, open, high, low."
+  },
+  {
+    "objectID": "plan.html#selected-approach-direct-api-requests-approach-a",
+    "href": "plan.html#selected-approach-direct-api-requests-approach-a",
+    "title": "Plan of Action: Nasdaq Stock Price Dataset Builder",
+    "section": "",
+    "text": "We use the requests library to query api.nasdaq.com directly. * How it works: Mimic a modern browser request using custom headers (e.g., User-Agent, Accept, Referer, Origin). * Pros: * Fast and lightweight. * Directly returns structured JSON. * No external browser automation dependencies. * Cons: * Nasdaq uses anti-bot protection. If they block or rate-limit our IP, requests will fail with 403 Forbidden or 429 Too Many Requests. This is mitigated via connection retries and a politeness delay."
+  },
+  {
+    "objectID": "plan.html#implementation-workflow",
+    "href": "plan.html#implementation-workflow",
+    "title": "Plan of Action: Nasdaq Stock Price Dataset Builder",
+    "section": "",
+    "text": "We verified via test scripts that Nasdaq’s internal API permits direct requests with standard browser headers, and verified that the API has a maximum history depth of 10 years.\n\n\n\nWe built a modular pipeline in /workspaces/stocks comprising: 1. nasdaq_client.py: A clean API client/scraper class that fetches raw JSON for a given ticker and date range, incorporating retries, timeouts, and delays. 2. data_parser.py: Standardizes the scraped data (cleans currency symbols and commas, parses dates, casts numbers to floats/integers, and sorts chronologically). 3. dataset_builder.py: A CLI script that processes single or multiple tickers, implements rate-limiting, and writes outputs to disk.\n\n\n\nThe utility supports four storage options: * CSV Files: Individual files per ticker (or merged into one using --combine). * JSON Files: Raw records saved as JSON. * Parquet Files: Columnar files optimized for analytical databases or pandas dataframes. * SQLite Database: A single relational database file using compound primary keys (symbol, date) to allow incremental upserts without creating duplicates."
+  }
+]
